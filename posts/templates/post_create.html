@@ -1,0 +1,65 @@
+{% extends 'pages/base.html' %}
+
+{% block title %}Upload Game | Gaming World{% endblock %}
+
+{% block content %}
+
+<section class="upload-section">
+
+    <div class="upload-heading">
+        <span>SHARE YOUR CREATIVITY</span>
+        <h1>UPLOAD YOUR <span>GAME</span></h1>
+        <p>Show the world what you have created!</p>
+    </div>
+
+    <form method="POST"
+          enctype="multipart/form-data"
+          class="upload-form">
+
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        <div class="form-group">
+            <label for="{{ form.title.id_for_label }}">
+                Game Name
+            </label>
+            {{ form.title }}
+            {{ form.title.errors }}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.description.id_for_label }}">
+                Game Description
+            </label>
+            {{ form.description }}
+            {{ form.description.errors }}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.image.id_for_label }}">
+                Game Thumbnail
+            </label>
+            {{ form.image }}
+            {{ form.image.errors }}
+            <small>Upload an image up to 5 MB.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.game_file.id_for_label }}">
+                Upload Your Game ZIP File
+            </label>
+            {{ form.game_file }}
+            {{ form.game_file.errors }}
+            <small>ZIP format only. Maximum size: 50 MB.</small>
+        </div>
+
+        <button type="submit" class="btn primary upload-button">
+            🚀 Publish Your Game
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}

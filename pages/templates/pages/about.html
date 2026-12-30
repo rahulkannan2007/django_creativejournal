@@ -1,0 +1,57 @@
+
+{% extends 'pages/base.html' %}
+
+{% block title %}About | Gaming World{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <span>OUR STORY</span>
+    <h1>ABOUT <span>GAMING WORLD</span></h1>
+    <p>Where gamers become creators.</p>
+</section>
+
+<section class="about-content">
+
+    <div class="about-card">
+        <div class="about-icon">🌍</div>
+        <h2>Who We Are</h2>
+        <p>
+            Gaming World is a creative gaming platform where
+            people can explore games, discover new ideas,
+            and share their own gaming projects.
+        </p>
+    </div>
+
+    <div class="about-card">
+        <div class="about-icon">🎯</div>
+        <h2>Our Mission</h2>
+        <p>
+            Our mission is to encourage creativity and
+            provide a platform where aspiring game developers
+            can showcase their talent.
+        </p>
+    </div>
+
+    <div class="about-card">
+        <div class="about-icon">💡</div>
+        <h2>Our Vision</h2>
+        <p>
+            We want to build a creative gaming community
+            where everyone can learn, create, and share
+            exciting gaming experiences.
+        </p>
+    </div>
+
+</section>
+
+<section class="join-section">
+    <h2>READY TO BECOME A GAME CREATOR?</h2>
+    <p>Upload your own created game and share your creativity.</p>
+
+    <a href="{% url 'posts:create' %}" class="btn primary">
+        Start Creating →
+    </a>
+</section>
+
+{% endblock %}

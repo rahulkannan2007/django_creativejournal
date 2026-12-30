@@ -1,0 +1,71 @@
+
+{% extends 'pages/base.html' %}
+
+{% block title %}Explore Games | Gaming World{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <span>DISCOVER AMAZING CREATIONS</span>
+    <h1>EXPLORE <span>GAMES</span></h1>
+    <p>Discover games uploaded by creative developers.</p>
+
+    <a href="{% url 'posts:create' %}" class="btn primary">
+        + Upload Your Game
+    </a>
+</section>
+
+<section class="games-section">
+
+    <div class="section-heading">
+        <h2>Community Games</h2>
+        <p>Explore our latest uploads.</p>
+    </div>
+
+    <div class="games-grid">
+
+        {% for post in posts %}
+
+        <div class="game-card">
+
+            {% if post.image %}
+                <img src="{{ post.image.url }}" alt="{{ post.title }}">
+            {% else %}
+                <div class="game-placeholder">🎮</div>
+            {% endif %}
+
+            <div class="game-info">
+                <span class="tag">COMMUNITY GAME</span>
+
+                <h3>{{ post.title }}</h3>
+
+                <p>
+                    {{ post.description|truncatewords:20 }}
+                </p>
+
+                <a href="{% url 'posts:detail' post.pk %}"
+                   class="btn primary">
+                    View Game →
+                </a>
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-state">
+            <div>🎮</div>
+            <h2>No games uploaded yet!</h2>
+            <p>Be the first creator in Gaming World.</p>
+
+            <a href="{% url 'posts:create' %}" class="btn primary">
+                Upload Your Game
+            </a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,92 @@
+
+{% extends 'pages/base.html' %}
+
+{% block title %}Home | Gaming World{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-content">
+        <span class="tag">WELCOME TO THE GAMING UNIVERSE</span>
+
+        <h1>
+            ENTER THE<br>
+            <span>GAMING WORLD</span>
+        </h1>
+
+        <p>
+            Discover amazing games, explore new adventures,
+            and upload your own creative games.
+            Your gaming journey starts here!
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{% url 'posts:list' %}" class="btn primary">
+                Explore Games →
+            </a>
+
+            <a href="{% url 'posts:create' %}" class="btn secondary">
+                Upload Your Game
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <div class="game-circle">
+            🎮
+        </div>
+        <div class="floating-card card-one">🔥 Play Now</div>
+        <div class="floating-card card-two">⭐ Be Creative</div>
+        <div class="floating-card card-three">🚀 Level Up</div>
+    </div>
+
+</section>
+
+
+<section class="features">
+
+    <div class="section-heading">
+        <span>WHAT YOU CAN DO</span>
+        <h2>Explore Your Gaming Universe</h2>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">🎮</div>
+            <h3>Explore Games</h3>
+            <p>Discover exciting games created by gaming enthusiasts.</p>
+            <a href="{% url 'posts:list' %}">Explore →</a>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🕹️</div>
+            <h3>Create Games</h3>
+            <p>Bring your imagination to life through your own games.</p>
+            <a href="{% url 'posts:create' %}">Get Started →</a>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🚀</div>
+            <h3>Upload Games</h3>
+            <p>Share your game projects with the Gaming World community.</p>
+            <a href="{% url 'posts:create' %}">Upload Now →</a>
+        </div>
+
+    </div>
+</section>
+
+
+<section class="join-section">
+    <h2>YOUR GAME. YOUR CREATIVITY. YOUR WORLD.</h2>
+    <p>Become a creator and share your gaming imagination.</p>
+
+    <a href="{% url 'posts:create' %}" class="btn primary">
+        Upload Your First Game →
+    </a>
+</section>
+
+{% endblock %}
+
+

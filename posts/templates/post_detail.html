@@ -1,0 +1,44 @@
+
+{% extends 'pages/base.html' %}
+
+{% block title %}{{ post.title }} | Gaming World{% endblock %}
+
+{% block content %}
+
+<section class="detail-section">
+
+    <div class="detail-card">
+
+        {% if post.image %}
+            <img src="{{ post.image.url }}" alt="{{ post.title }}">
+        {% else %}
+            <div class="game-placeholder">🎮</div>
+        {% endif %}
+
+        <div class="detail-info">
+            <span class="tag">FEATURED CREATION</span>
+
+            <h1>{{ post.title }}</h1>
+
+            <p>{{ post.description }}</p>
+
+            <p class="date">
+                Uploaded: {{ post.created_at|date:"F d, Y" }}
+            </p>
+
+            <a href="{{ post.game_file.url }}"
+               class="btn primary"
+               download>
+                Download Game ZIP ↓
+            </a>
+
+            <a href="{% url 'posts:list' %}" class="btn secondary">
+                ← Back to Games
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
